@@ -1,21 +1,111 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="geometry" data-mode="dark" data-bg="static">
+<html data-api-origin="https://kevin.tail82d941.ts.net" lang="zh-Hant" data-theme="grid" data-mode="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none';">
-<meta http-equiv="refresh" content="0;url=https://kevin.tail82d941.ts.net/">
-<title>DriveGuard｜駕駛疲勞偵測系統 v1.1.0</title>
-<link rel="icon" href="./assets/brand-mark.png">
-<link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://kevin.tail82d941.ts.net wss://kevin.tail82d941.ts.net; frame-src https://kevin.tail82d941.ts.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="使用既有 MediaPipe 與分類模型，提供駕駛疲勞即時偵測及連續兩秒警示。">
+  <title>DriveGuard｜駕駛疲勞偵測</title>
+  <link rel="icon" href="./assets/driveguard-shield-3d.png" type="image/png">
+  <link rel="stylesheet" href="./assets/styles.css?v=1.0.6-admin02">
+  <link rel="stylesheet" href="./assets/metal-paint.css?v=1.0.4-settings-gap">
+  <script type="module" src="./assets/footer-disclosures.mjs?v=1.0.4-legal-unified"></script>
+  <script type="module" src="./assets/app.mjs?v=1.1.1"></script>
 </head>
 <body>
-<main><section class="hero metal" aria-label="原系統首頁">
-<h1>DriveGuard</h1>
-<p>正在開啟原本的駕駛疲勞偵測系統首頁。</p>
-<p>若瀏覽器未自動開啟，請選擇下方連結。</p>
-<a class="primary" id="account-entry" href="https://kevin.tail82d941.ts.net/">進入原系統首頁</a>
-</section></main>
+  <div class="ambient" aria-hidden="true"><canvas id="ambient-canvas"></canvas></div>
+  <header class="site-header">
+    <a class="brand brand-3d" href="./" aria-label="DriveGuard 首頁"><span><img class="brand-wordmark" src="./assets/driveguard-brand-3d.webp" width="720" height="168" alt="DriveGuard"><small>駕駛疲勞偵測系統</small></span></a>
+    <div class="header-actions"><span class="local-label">正式版 <span id="version">v1.1.1</span></span><label class="theme-control" for="theme"><span>主題</span><select id="theme"><option value="grid">藍 科技</option><option value="stars">紫 極光</option><option value="road">粉 泡泡</option><option value="aurora">綠 自然</option><option value="geometry">黑 宇宙</option><option value="stellar">灰 星辰</option></select></label><button type="button" id="mode-toggle" class="icon-button mode-toggle" aria-pressed="true" aria-label="暗色模式" title="目前為暗色模式，按一下切換亮色模式"><svg id="mode-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg id="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3a9 9 0 0 1-10.2-10.2A9 9 0 1 0 20.9 13.3Z"/></svg></button><button id="personal-settings" type="button" class="quiet" aria-controls="settings-panel" aria-haspopup="dialog">設定</button><button id="admin-button" hidden>管理後台</button><button id="logout" class="quiet" hidden>登出</button></div>
+  </header>
+
+  <main>
+    <section id="entrance" class="entrance" data-auth-view="login">
+      <div class="intro"><span class="eyebrow">留意每一刻，安心每一程</span><h1>專注前方，<br><span>讓疲勞被看見。</span></h1><p>從眼睛、嘴巴與頭部姿態，觀察當下的駕駛狀態。連續疲勞達兩秒，即時提醒你停下來休息。</p><div class="intro-road" aria-hidden="true"><div class="road-lines"></div><span class="road-car"></span><span class="scan-ring"></span></div><div class="feature-row"><span>30 FPS 目標更新</span><span>兩秒持續警示</span><span>影像不留存</span></div></div>
+      <section id="reset-panel" class="entry-card reset-panel" aria-labelledby="reset-title" hidden><h2 id="reset-title" tabindex="-1">重設密碼</h2>
+        <p id="reset-info" class="muted" role="status"></p>
+        <form id="reset-request">
+          <div class="reset-email-group"><label for="reset-email">帳號電子郵件</label><input id="reset-email" type="email" maxlength="254" autocomplete="email" required></div>
+          <button id="reset-send" class="primary" type="submit" disabled>寄送驗證碼</button>
+        </form>
+        <form id="reset-form" hidden>
+          <div id="reset-recovery-email-group" class="reset-credential" hidden><label for="reset-recovery-email">帳號電子郵件</label><input id="reset-recovery-email" type="email" maxlength="254" autocomplete="email" disabled></div>
+          <div class="reset-credential"><label id="reset-token-label" for="reset-token">管理者重設憑證</label><input id="reset-token" type="text" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8"></div>
+          <div><label for="reset-new">新密碼</label><input id="reset-new" type="password" minlength="6" maxlength="256" autocomplete="new-password" required></div>
+          <div><label for="reset-confirm">確認新密碼</label><input id="reset-confirm" type="password" minlength="6" maxlength="256" autocomplete="new-password" required></div>
+          <div class="reset-actions"><button class="primary" type="submit">重設密碼</button></div>
+        </form>
+        <p id="reset-message" class="form-message" role="status" aria-live="polite"></p>
+        <div class="reset-links"><button id="reset-close" type="button" class="quiet">返回登入</button><button id="reset-back" type="button" class="text-button" hidden>改用 Email 驗證碼</button><button id="reset-recovery" type="button" class="text-button">使用救援碼</button><button id="reset-legacy" type="button" class="text-button">管理者提供的憑證</button></div>
+      </section>
+      <div class="entry-card auth-card">
+        <div class="section-label">安全存取</div><h2 id="entry-title">開啟你的偵測工作台</h2><p id="entry-description" class="muted">登入你的帳號即可開始；新朋友請向管理者取得 6 位數授權碼。</p>
+        <div id="setup-notice" class="notice" hidden>尚未建立管理者。請在專案資料夾執行「啟動專案.ps1」，依提示建立帳號，再登入管理後台設定註冊授權碼。</div>
+        
+        <div id="auth-area">
+          <div class="tabs" role="group" aria-label="帳號操作"><button id="login-tab" class="selected" type="button">登入</button><button id="register-tab" type="button">註冊帳號</button></div>
+          <form id="auth-form"><div id="name-field" hidden><label for="display-name">顯示名稱</label><input id="display-name" autocomplete="nickname" maxlength="60"></div><div><label for="email">Email</label><input id="email" type="email" autocomplete="username" required maxlength="254"></div><div><label for="password">密碼</label><input id="password" type="password" autocomplete="current-password" required maxlength="256"></div><div id="confirm-field" hidden><label for="confirm-password">再次輸入密碼</label><input id="confirm-password" type="password" autocomplete="new-password" maxlength="256"><small>至少 6 個字元。</small></div><div id="registration-code-field" hidden><label for="registrationCode">6 位數授權碼</label><input id="registrationCode" name="registration_code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" minlength="6" maxlength="6" disabled></div><button id="auth-submit" class="primary wide" type="submit" disabled>登入工作台</button></form>
+          
+        </div>
+        <p id="entry-error" class="form-message" role="status" aria-live="polite"></p>
+        <button id="reset-toggle" type="button" class="text-button" aria-expanded="false" aria-controls="reset-panel">忘記密碼？</button>
+        <div class="entry-footer"><span class="lock-symbol" aria-hidden="true">▣</span> 新帳號以授權碼註冊</div>
+      </div>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="workspace-heading"><div><span class="eyebrow">即時偵測工作台</span><h1>每一段旅程，都保持清醒。</h1><p class="muted"><span id="welcome"></span>，準備好後開啟攝影機，將臉部保持在畫面中央。</p></div><div class="workspace-tools"><button class="friends-pill" id="rules-toggle" type="button" aria-expanded="false" aria-controls="rules-popover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 5h6m-6 4h6m-6 4h4"/></svg><span>疲勞狀態規則</span><span class="friends-chevron" aria-hidden="true"></span></button><button class="friends-pill" id="friends-toggle" type="button" aria-expanded="false" aria-controls="friends-popover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span id="friends-notification" class="friends-notification" hidden></span><span>好友</span><span class="friends-chevron" aria-hidden="true"></span></button><section class="panel friends-panel" id="rules-popover" aria-labelledby="rules-heading" hidden>
+          <div class="friends-heading"><h2 id="rules-heading">疲勞狀態規則</h2></div>
+          <ul class="fatigue-rule-list">
+            <li><strong>正常駕駛</strong><span>睜眼＋未打哈欠。</span></li>
+            <li><strong>輕度疲勞</strong><span>打哈欠，不論睜眼或閉眼。連續滿 2 秒顯示黃色「該休息了～」，不播放提示音。</span></li>
+            <li><strong>重度疲勞</strong><span>閉眼＋未打哈欠。連續滿 2 秒顯示紅色「起床了～」，並依設定播放提示音。</span></li>
+            <li><strong>無法判斷</strong><span>未取得有效的眼睛、嘴巴或頭部姿態判定，不累計疲勞時間。頭部姿態異常會在辨識細節顯示，不單獨提高疲勞等級。</span></li>
+          </ul>
+          <p class="muted fatigue-rule-note">恢復正常、等級切換或辨識中斷時會重新計時。沒有警示不代表可以繼續開車；感到疲倦請在安全地點停車休息。</p>
+        </section><section class="panel friends-panel" id="friends-popover" aria-labelledby="friends-heading" hidden><div class="friends-heading"><h2 id="friends-heading">好友</h2><span class="friends-legend">綠：上線 · 黃／紅：疲勞滿兩秒 · 灰：離線</span><div class="friends-heading-actions"><button id="friends-button" type="button" aria-label="加入或邀請好友" title="加入／邀請"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 5v10M5 10h10"/></svg></button></div></div><div id="friends-content"><div id="friend-incoming-requests" class="friends-list" aria-live="polite" hidden></div><div id="friend-share-requests" class="friends-list" hidden></div><div id="friends-list" class="friends-list" aria-live="polite">登入後載入好友。</div><p id="friends-message" class="friends-message" role="status"></p></div></section></div></div>
+      <div class="dashboard">
+        <section class="panel camera-panel" aria-labelledby="camera-heading"><div class="panel-heading"><div class="camera-heading-controls"><h2 id="camera-heading">臉部攝影機</h2><button id="landmark-toggle" type="button" aria-pressed="false">顯示臉部特徵點</button></div><span id="connection" class="badge" role="status" aria-atomic="true">尚未開始</span></div><div class="camera-view-slot"><div class="camera-preview-frame"><div class="camera-view" id="camera-view"><video id="camera" autoplay muted playsinline aria-label="攝影機即時預覽"></video><canvas id="camera-pixels" aria-hidden="true" hidden></canvas><canvas id="camera-enhanced" aria-hidden="true" hidden></canvas><canvas id="face-landmarks" aria-hidden="true" hidden></canvas><div id="camera-paused" class="camera-paused" role="status" hidden>暫停</div><div id="camera-placeholder" class="camera-placeholder"><div class="viewfinder" aria-hidden="true"><span>◉</span></div><h3>從看見自己開始</h3><p>按下「開始偵測」開啟攝影機<br>開啟相機不會自動與好友分享。</p></div><div class="media-toggles"><button id="camera-toggle" aria-label="開啟或關閉本機攝影機" aria-pressed="false" title="開啟本機攝影機"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-4v12l-6-4"/></svg><span id="camera-toggle-label" hidden aria-hidden="true">相機關</span></button><button id="microphone-toggle" aria-label="開啟或關閉麥克風" aria-pressed="false" title="開啟麥克風"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/></svg><span id="microphone-toggle-label" hidden aria-hidden="true">麥克風關</span></button></div>
+<div id="remote-view" class="remote-view" role="region" aria-label="好友分享視窗" hidden><video id="remote-camera" autoplay playsinline aria-label="好友即時影音"></video><div id="remote-paused" class="remote-paused" role="status" hidden>暫停</div><div class="remote-heading" id="remote-heading" tabindex="0" aria-label="移動好友分享視窗（方向鍵）" title="拖曳標題列移動視窗"><strong id="remote-name">好友</strong><button id="remote-reset" type="button" aria-label="還原好友分享視窗預設位置與大小" title="還原預設位置與大小">↺</button><button id="remote-close" type="button" aria-label="結束觀看好友">×</button></div><span id="remote-media-state" class="visually-hidden" role="status">好友影音連線中</span><div id="remote-controls" class="remote-controls" role="group" aria-label="我對目前好友的影音分享"><button id="remote-share-camera" class="friend-share" type="button" title="分享相機" aria-label="分享相機" aria-pressed="false" disabled></button><button id="remote-share-mic" class="friend-mic" type="button" title="分享語音" aria-label="分享語音" aria-pressed="false" disabled></button></div><span id="remote-ice-state" role="status" hidden>STUN：等待連線</span><button id="remote-play" hidden>播放好友影音</button><button id="remote-resize" class="remote-resize" type="button" aria-label="調整好友分享視窗大小（方向鍵）" title="拖曳或用方向鍵調整大小">◢</button></div></div><div id="camera-overlay" class="camera-overlay" hidden><span>即時畫面</span><span id="resolution"></span></div></div></div><div class="camera-controls"><div class="camera-select"><div class="camera-control-heading"><label for="camera-select">鏡頭</label><span class="camera-status-divider" aria-hidden="true">|</span><p id="camera-message" class="camera-message" role="status">相機、麥克風與好友分享預設關閉。辨識目標 30 FPS。</p><button type="button" id="model-retry" class="quiet" hidden>重試載入模型</button></div><select id="camera-select" disabled><option value="" disabled selected>尚未列出鏡頭</option></select></div><button id="start" class="primary">開始偵測</button><button id="stop" class="danger" disabled>停止偵測</button></div><div class="camera-bottom"><span>影像不留存</span><div class="camera-sound"><div class="volume-control"><label for="volume">提示音音量 <span id="volume-value">50%</span></label><input id="volume" type="range" min="0" max="100" value="50"></div><button id="sound-test" class="text-button" type="button">測試提示音</button><p id="sound-message" class="visually-hidden" role="status"></p></div></div></section>
+        <aside class="detection-column"><section class="panel status-panel" aria-labelledby="status-heading"><div class="panel-heading"><h2 id="status-heading">目前狀態</h2><span class="section-label">兩秒連續判斷</span></div><div id="level-symbol" class="level-symbol">◎</div><h3 id="level-label">等待開始</h3><p id="level-description" class="muted">開啟攝影機後，這裡會顯示辨識結果。</p><div class="progress-track"><div id="duration-progress"></div></div><div class="duration-row"><span>連續疲勞時間</span><strong><span id="duration">0.0</span><small> / 2.0 秒</small></strong></div><div class="confidence-row"><span>整合信心分數</span><strong id="confidence">—</strong></div><small class="score-note">模型信心僅供參考，不代表即時準確率。</small></section><section class="panel metrics-panel"><div class="panel-heading"><h2>串流品質</h2><span class="target-tag">目標 30 FPS</span></div><div class="metric-grid"><div><span>攝影機預覽</span><strong id="preview-fps">—<small> FPS</small></strong></div><div><span>辨識更新</span><strong id="result-fps">—<small> FPS</small></strong></div><div><span>裝置端耗時</span><strong id="latency">—<small> ms</small></strong></div><div><span>影像來源</span><strong id="image-source" class="source-value">—</strong></div></div><p id="performance-note" class="muted">疲勞影格僅在此裝置推論；好友影音仍須手動分享。</p></section></aside>
+      <details class="panel feature-details" open><summary>辨識細節 <span>眼睛 · 嘴巴 · 頭部姿態</span></summary><div class="features-grid"><article><div class="feature-title"><h3>眼睛</h3><span id="eye-label" class="badge">尚無資料</span></div><p><span>左 EAR</span> <strong id="left-ear">—</strong></p><p><span>右 EAR</span> <strong id="right-ear">—</strong></p><p><span>平均 EAR</span> <strong id="avg-ear">—</strong></p><div class="model-score"><span class="model-caption">SVM 信心</span> <span id="eye-confidence">—</span></div></article><article><div class="feature-title"><h3>嘴巴</h3><span id="mouth-label" class="badge">尚無資料</span></div><p><span>嘴部開合 MAR</span> <strong id="mar">—</strong></p><div class="model-score"><span class="model-caption">SVM 信心</span> <span id="mouth-confidence">—</span></div></article><article><div class="feature-title"><h3>頭部姿態</h3><span id="head-label" class="badge">尚無資料</span></div><p><span>俯仰 Pitch</span> <strong id="pitch">—</strong></p><p><span>偏轉 Yaw</span> <strong id="yaw">—</strong></p><p><span>傾斜 Roll</span> <strong id="roll">—</strong></p><div class="model-score"><span class="model-caption">RF 信心</span> <span id="head-confidence">—</span></div></article></div></details>
+      </div>
+      <p class="workspace-note">疲勞警示是輔助提醒。感到疲倦時，請在安全地點停車休息。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span class="site-footer-brand">DriveGuard · 駕駛疲勞偵測</span>
+    <span class="site-footer-slogan">看見狀態，適時休息。</span>
+    <div class="footer-disclosures">
+      <details class="copyright-disclosure" id="copyright-disclosure">
+        <summary>版權及免責聲明</summary>
+        <section class="copyright-panel" aria-labelledby="copyright-heading" tabindex="0">
+          <h2 id="copyright-heading">版權及免責聲明</h2>
+          <h3>版權聲明</h3>
+          <dl>
+            <dt>權利歸屬</dt><dd>© 2026 林冠賢。DriveGuard 為林冠賢的實作專案。本網站由本專案原創且享有權利的程式、介面、標誌與文字，保留相關著作權。</dd>
+            <dt>內容使用</dt><dd>公開瀏覽不等於授權重製、改作、散布或另行部署。除依法得利用或已獲授權外，請先取得相關權利人同意。</dd>
+            <dt>第三方資源</dt><dd>MediaPipe、ONNX Runtime、OpenCV.js 及研究資料集等第三方資源，依各自的授權或使用條件辦理；本聲明不變更其授權。</dd>
+          </dl>
+          <h3>免責聲明</h3>
+          <dl>
+            <dt>適用範圍</dt><dd>本系統為研究與展示原型，辨識與警示僅供輔助參考，不是醫療診斷或經驗證的車輛安全裝置，也不能取代駕駛人的判斷。</dd>
+            <dt>辨識限制</dt><dd>光線不足、鏡頭角度、臉部遮擋或裝置狀態都可能造成誤判、漏判或警示延遲。未出現警示，不代表適合繼續駕駛。</dd>
+            <dt>安全使用</dt><dd>請勿在行車中操作或查看本網站。如感到疲倦，不論是否收到警示，都應在安全地點停車休息。</dd>
+            <dt>使用風險與責任</dt><dd>使用者須自行承擔使用本研究原型及依其提示作判斷的風險，並對是否駕駛、繼續行駛或停車休息的決定負責。因故意、重大過失或其他依法不得免除的責任，不因本聲明而免除。</dd>
+          </dl>
+        </section>
+      </details>
+    </div>
+  </footer>
+  <div id="fatigue-alert" class="fatigue-alert" role="alert" hidden><div><span id="alert-symbol" aria-hidden="true">!</span><strong id="alert-text"></strong><p>請在安全地點停車休息</p></div></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+    <dialog id="settings-panel" aria-labelledby="settings-title"><div class="dialog-heading"><h2 id="settings-title" tabindex="-1">個人設定</h2><button id="settings-close" class="icon-button" type="button" aria-label="關閉個人設定" title="關閉個人設定"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><label class="checkbox-label"><input id="motion" type="checkbox">啟用背景動畫</label><div id="password-settings" hidden><h3>修改密碼</h3><form id="password-form"><label for="current-password">目前密碼</label><input id="current-password" type="password" autocomplete="current-password" maxlength="256" required><label for="new-password">新密碼</label><input id="new-password" type="password" autocomplete="new-password" minlength="6" maxlength="256" required><label for="new-password-confirm">再次輸入新密碼</label><input id="new-password-confirm" type="password" autocomplete="new-password" minlength="6" maxlength="256" required><button type="submit">修改密碼並重新登入</button><p id="password-message" role="status"></p></form><hr><h3>密碼救援碼</h3><p class="muted">不用收信即可重設密碼。請存入密碼管理器；重新產生會讓舊救援碼失效。</p><form id="recovery-issue"><label for="recovery-current">確認目前密碼</label><input id="recovery-current" type="password" autocomplete="current-password" maxlength="256" required><button type="submit">產生一次性救援碼</button><p id="recovery-message" role="status"></p></form><div id="recovery-output" class="one-time-secret" hidden><label for="recovery-value">請立即保存，關閉設定後不再顯示</label><input id="recovery-value" readonly autocomplete="off"><button id="recovery-copy" type="button">複製</button></div></div></dialog>
+  <dialog id="friends-dialog" aria-labelledby="friends-dialog-title"><div class="dialog-heading"><h2 id="friends-dialog-title">好友與邀請</h2><button class="close-dialog icon-button" aria-label="關閉好友視窗"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><form id="friend-form"><label for="friend-email">對方的帳號（Email）</label><input id="friend-email" type="email" autocomplete="off" maxlength="254" required placeholder="輸入對方註冊的 Email"><button class="primary wide" type="submit">送出好友邀請</button><p id="friend-message" class="form-message" role="status"></p></form><p class="activation-note">成為好友後，可送出攝影機分享請求。按「接受」會開啟你的攝影機並分享給請求者，不會開啟麥克風。發出請求會先開本機預覽；雙方同意後才開始互相傳送。每次結束後都要重新發送請求。攝影機與麥克風分開控制。只有按該好友列的麥克風按鈕，才會傳送語音。</p><h3>待處理邀請</h3><div id="friend-requests" class="admin-list"></div><h3>我的好友</h3><div id="friends-manage-list" class="admin-list"></div></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">註銷帳號</h2><p>確定註銷 <strong id="delete-account-name"></strong>？</p><p class="muted">此帳號將無法登入，現有工作階段、好友關係與影音連線會結束，原帳號識別資料會清除。這項操作無法以「啟用帳號」回復。</p><form method="dialog" class="delete-actions"><button value="cancel">取消</button><button value="delete" class="danger">確定註銷</button></form></dialog>
+  <dialog id="admin-dialog" class="admin-dialog"><div id="admin-copy-notice" class="admin-copy-notice" role="status" aria-live="polite"></div><div class="dialog-heading"><div><span class="section-label">管理後台</span><h2>授權與上線管理</h2></div><button class="close-dialog icon-button" aria-label="關閉管理後台"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><p id="admin-message" role="status" class="muted"></p><div class="admin-intro"><form id="registrationCodeForm"><h3>註冊授權碼</h3><p>新帳號使用此授權碼註冊。變更後，舊授權碼立即失效；已註冊帳號不受影響。</p><label for="newRegistrationCode">自訂 6 位數授權碼</label><input id="newRegistrationCode" name="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" minlength="6" maxlength="6" required><div class="registration-code-actions"><button type="submit" class="primary">確認</button><button id="cancelRegistrationCode" type="button" class="quiet">取消</button></div><p id="registrationCodeStatus" class="form-message" aria-live="polite"></p><p id="registrationCodeFeedback" class="form-message" role="status" hidden></p></form><div class="qr-block"><h3>入口 QR Code</h3><button id="entry-toggle" class="quiet" type="button" disabled aria-label="切換本機與外部連線 QR Code" aria-pressed="false">切換成本機</button><img id="qrcode" width="195" height="195" alt="外部網路入口 QR Code" hidden><p id="entry-url" hidden><span id="entry-label">外部網路連線網址：</span><br><a id="entry-link" target="_blank" rel="noopener noreferrer"></a></p><small id="entry-status" role="status">正在讀取外部入口設定。</small><a id="entry-download" href="/api/admin/qrcode" download="driveguard-entry.svg" hidden>下載 QR Code</a></div></div><div id="one-time-secret" class="one-time-secret" hidden><strong>請現在保存，關閉後不再顯示</strong><div id="secret-value" role="textbox" aria-readonly="true" tabindex="0" aria-label="一次性重設憑證"></div><div class="secret-actions"><button id="copy-secret" type="button">複製</button><button id="dismiss-secret" class="quiet" type="button">我已保存</button></div></div><h3>上線使用者</h3><div id="online-list" class="admin-list"></div><h3>帳號管理</h3><div id="user-list" class="admin-list"></div><button id="refresh-admin">重新整理清單</button></dialog>
 </body>
 </html>

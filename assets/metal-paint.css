@@ -1,0 +1,684 @@
+/* DriveGuard v1.0.4 — brushed alloy and automotive lacquer.
+   Decorative only: never covers the preview canvas or changes control geometry. */
+:root {
+  --alloy-edge: #70839d;
+  --alloy-light: #fff4;
+  --alloy-low: #050b16a0;
+  --alloy-shadow: #0007;
+  --alloy-fine: #c8def009;
+  --paint-hi: 16%;
+  --paint-mid: 12%;
+  --paint-low: 7%;
+  --paint-blue: #64b7f4;
+  --paint-teal: #50c6a0;
+  --paint-violet: #b78bee;
+  --paint-amber: #dfae63;
+  --paint-cherry: #f48085;
+}
+:root[data-mode="light"] {
+  --alloy-edge: #8698aa;
+  --alloy-light: #fff;
+  --alloy-low: #697e913d;
+  --alloy-shadow: #3b52642b;
+  --alloy-fine: #5d76930a;
+  --paint-hi: 23%;
+  --paint-mid: 17%;
+  --paint-low: 10%;
+  --paint-blue: #2d83bd;
+  --paint-teal: #218768;
+  --paint-violet: #7959a8;
+  --paint-amber: #946224;
+  --paint-cherry: #ad3d4d;
+}
+:root:not([data-mode="light"]) .site-header {
+  background: repeating-linear-gradient(0deg,transparent 0 3px,var(--alloy-fine) 4px 5px),
+              linear-gradient(180deg,color-mix(in srgb,var(--panel2),#bacde7 16%),var(--panel2) 52%,var(--bg));
+}
+:root[data-mode="light"] .site-header {
+  background: repeating-linear-gradient(0deg,transparent 0 3px,var(--alloy-fine) 4px 5px),
+              linear-gradient(180deg,#fff,color-mix(in srgb,var(--panel2),#9db4cb 18%) 77%,var(--panel2));
+}
+:root .site-header {
+  box-shadow: inset 0 1px 0 var(--alloy-light),0 1px 0 var(--alloy-low),0 6px 18px var(--alloy-shadow);
+}
+:root .site-footer {
+  background: linear-gradient(0deg,color-mix(in srgb,var(--panel2),var(--alloy-edge) 17%),transparent);
+}
+:root .dashboard > .camera-panel {--paint:var(--paint-blue)}
+:root .dashboard .status-panel {--paint:var(--paint-cherry)}
+:root .dashboard .metrics-panel {--paint:var(--paint-teal)}
+:root .dashboard > .feature-details {--paint:var(--paint-violet)}
+:root #entrance .auth-card {--paint:var(--paint-violet)}
+:root #reset-panel {--paint:var(--paint-amber)}
+:root #friends-popover {--paint:var(--paint-teal)}
+:root #rules-popover {--paint:var(--paint-amber)}
+:root dialog {--paint:var(--paint-blue)}
+:root .admin-intro {--paint:var(--paint-violet)}
+:root[data-mode] :is(.dashboard .panel,.entry-card,#reset-panel,dialog,#friends-popover,#rules-popover,.admin-intro) {
+  --finish: color-mix(in srgb,var(--panel),var(--panel2) 35%);
+  background:
+    linear-gradient(115deg,#ffffff09 0%,transparent 27% 74%,#00000010 100%),
+    linear-gradient(180deg,color-mix(in srgb,var(--finish),var(--paint,var(--accent)) var(--paint-hi)),
+      color-mix(in srgb,var(--finish),var(--paint,var(--accent)) var(--paint-low)) 53%,var(--finish));
+  border-color: color-mix(in srgb,var(--line),var(--paint,var(--accent)) 45%);
+  box-shadow:
+    inset 0 1px 0 var(--alloy-light),inset 0 -1px 0 var(--alloy-low),
+    inset 1px 0 0 var(--alloy-fine),inset -1px 0 0 var(--alloy-fine),
+    0 7px 16px var(--alloy-shadow);
+}
+:root .dashboard :is(.panel-heading,.feature-details>summary) {
+  background: repeating-linear-gradient(0deg,transparent 0 3px,var(--alloy-fine) 4px 5px),
+    linear-gradient(180deg,color-mix(in srgb,var(--panel2),var(--paint,var(--accent)) 26%),
+      color-mix(in srgb,var(--panel2),var(--paint,var(--accent)) var(--paint-mid)) 58%,transparent);
+  box-shadow: inset 0 1px 0 var(--alloy-light),inset 0 -1px 0 var(--alloy-low);
+}
+:root .dashboard .panel-heading h2 {
+  text-shadow:0 1px 0 var(--alloy-shadow);
+}
+:root .camera-preview-frame {
+  border-color: color-mix(in srgb,var(--alloy-edge),var(--paint-blue) 25%);
+  box-shadow: 0 0 0 1px var(--alloy-low),inset 0 1px 0 var(--alloy-light),0 5px 14px var(--alloy-shadow);
+}
+:root .camera-preview-frame::before {
+  border-color: color-mix(in srgb,var(--alloy-edge),var(--paint-blue) 42%);
+}
+:root .camera-preview-frame > .camera-overlay {
+  background: repeating-linear-gradient(0deg,transparent 0 2px,var(--alloy-fine) 3px 4px),
+    linear-gradient(180deg,var(--panel2),color-mix(in srgb,var(--panel2),var(--alloy-edge) 19%));
+}
+:root .metrics-panel .metric-grid > div {
+  background: linear-gradient(160deg,color-mix(in srgb,var(--panel2),var(--paint-teal) 13%),var(--panel2));
+  border-radius:7px;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line),var(--paint-teal) 35%),
+    inset 0 1px 0 var(--alloy-light),0 2px 4px var(--alloy-shadow);
+}
+:root .features-grid article:nth-child(1) {--instrument:var(--paint-blue)}
+:root .features-grid article:nth-child(2) {--instrument:var(--paint-violet)}
+:root .features-grid article:nth-child(3) {--instrument:var(--paint-teal)}
+:root .features-grid .feature-title h3 {
+  background:linear-gradient(transparent 79%,color-mix(in srgb,var(--instrument),transparent 68%) 79% 95%,transparent 95%);
+}
+:root .camera-controls .primary, :root #entrance button.primary {
+  background: linear-gradient(180deg,#923442 0%,#7a2231 42%,#5a1522 53%,#651927 100%);
+  color:#fff8f3;
+  border-color:#b05464;
+  box-shadow:inset 0 1px 0 #fff5,0 2px 0 #400b18,0 4px 10px #0005;
+}
+:root .camera-controls .primary:enabled:hover, :root #entrance button.primary:enabled:hover {
+  background: linear-gradient(180deg,#9d3d4a,#761e2c 49%,#621c2a);
+}
+:root .camera-controls .primary:enabled:active, :root #entrance button.primary:enabled:active {
+  box-shadow:inset 0 2px 4px #290e16aa,0 1px 0 #0003;
+}
+:root .workspace-tools .friends-pill {
+  --chip-paint:var(--paint-teal);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--panel2),var(--chip-paint) 22%),var(--panel2));
+  border-color:color-mix(in srgb,var(--line),var(--chip-paint) 52%);
+  box-shadow:inset 0 1px 0 var(--alloy-light),0 3px 6px var(--alloy-shadow);
+}
+:root .workspace-tools #rules-toggle {--chip-paint:var(--paint-amber)}
+:root .camera-controls .primary:focus-visible, :root #entrance button.primary:focus-visible,
+:root .workspace-tools .friends-pill:focus-visible {
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+@media (forced-colors: active) {
+  :root :is(.site-header,.site-footer,.panel,.entry-card,#reset-panel,.camera-preview-frame,dialog,
+     .workspace-tools .friends-pill,.metrics-panel .metric-grid>div) {box-shadow:none}
+}
+
+/* v1.0.4 — rounded metal bezels and recessed divider. */
+:root {--slot-shade:#010812aa;--slot-glint:#bed8f442}
+:root[data-mode="light"] {--slot-shade:#536a8854;--slot-glint:#fffffff0}
+:root[data-mode] :is(.panel,.entry-card,#reset-panel,dialog,#friends-popover,#rules-popover,
+  .admin-intro,
+  .remote-view,.remote-heading,.badge,.friends-pill,.viewfinder,.metric-grid>div,.feature-title .badge,
+  .friends-panel .friend-chip,button:not(.friend-preview),select,input:not([type="range"]):not([type="checkbox"]):not([type="radio"])) {
+  border-radius:12px;
+}
+:root[data-mode] :is(.panel,.entry-card,#reset-panel,dialog,#friends-popover,#rules-popover,.admin-intro) {border-radius:21px}
+:root[data-mode] .camera-preview-frame {border-radius:17px}
+:root[data-mode] .camera-preview-frame::before {border-radius:21px}
+:root[data-mode] .camera-preview-frame>.camera-view {border-radius:16px 16px 0 0}
+:root[data-mode] .camera-preview-frame:has(> .camera-overlay[hidden])>.camera-view {border-radius:16px}
+:root[data-mode] .camera-preview-frame>.camera-overlay {border-radius:0 0 16px 16px}
+:root[data-mode] :is(.workspace-tools .friends-pill,.badge) {border-radius:999px}
+@media(max-width:620px){
+ :root[data-mode] :is(.panel,.entry-card,#reset-panel,dialog,#friends-popover,#rules-popover,.admin-intro) {border-radius:16px}
+ :root[data-mode] .camera-preview-frame {border-radius:14px}
+ :root[data-mode] .camera-preview-frame::before {border-radius:18px}
+ :root[data-mode] .camera-preview-frame>.camera-view {border-radius:13px 13px 0 0}
+ :root[data-mode] .camera-preview-frame:has(> .camera-overlay[hidden])>.camera-view {border-radius:13px}
+ :root[data-mode] .camera-preview-frame>.camera-overlay {border-radius:0 0 13px 13px}
+}
+:root[data-mode] .dashboard :is(.panel-heading,.feature-details>summary) {
+  box-shadow:inset 0 1px 0 var(--slot-glint),inset 0 -2px 0 var(--slot-glint),inset 0 -1px 0 var(--slot-shade);
+}
+:root[data-mode] :is(.camera-bottom,.confidence-row) {
+  border-top-color:var(--slot-shade);
+  box-shadow:inset 0 1px 0 var(--slot-glint);
+}
+:root[data-mode] :is(.features-grid article:not(:last-child),.friends-heading,.admin-row) {
+  border-color:var(--slot-shade);
+  box-shadow:inset 0 -1px 0 var(--slot-glint);
+}
+:root[data-mode] :is(.camera-preview-frame,.camera-overlay) {
+  border-color:color-mix(in srgb,var(--alloy-edge),var(--paint-blue) 30%);
+}
+:root[data-mode] .camera-preview-frame > .camera-overlay {
+  box-shadow:inset 0 1px 0 var(--slot-glint);
+}
+:root[data-mode] .features-grid .feature-title h3 {background:none}
+:root[data-mode] .site-header {
+  box-shadow:inset 0 1px 0 var(--alloy-light),inset 0 -1px 0 var(--slot-shade),
+   0 1px 0 var(--slot-glint),0 6px 18px var(--alloy-shadow);
+}
+:root[data-mode] .site-footer {box-shadow:inset 0 1px 0 var(--slot-glint)}
+@media (forced-colors:active) {
+ :root[data-mode] :is(.site-header,.site-footer,.panel-heading,.feature-details>summary,
+   .camera-bottom,.confidence-row,.features-grid article,.friends-heading,.admin-row,.camera-overlay) {
+   box-shadow:none;
+ }
+}
+
+/* v1.0.4 — spacing within unchanged panel footprints. */
+:root[data-mode] .dashboard .metrics-panel .metric-grid {translate:0 5px}
+:root[data-mode] .dashboard .camera-preview-frame {translate:0 4px}
+:root[data-mode] .admin-intro {
+  outline:1px solid color-mix(in srgb,var(--line),var(--paint-violet) 55%);
+  outline-offset:5px;
+}
+@media(min-width:1180px) and (min-height:760px){
+ :root[data-mode] .dashboard .status-panel {justify-content:space-between}
+}
+
+/* Theme selector: center the text in its existing footprint. */
+.header-actions .theme-control > span {text-align:center}
+:root[data-mode] .header-actions .theme-control > #theme {
+  border-radius:999px;
+  padding-inline:23.5px;
+  text-align:center;
+  text-align-last:center;
+  background-position:right 7px center;
+}
+
+/* Entry and popover polish: keep existing layout footprints. */
+:root[data-mode] .entrance .tabs button.selected {
+  color:#fff;
+  background:linear-gradient(165deg,#255e8f 0%,#173252 54%,#1e2b64 100%);
+  border-bottom-color:#80cfff;
+  box-shadow:inset 0 0 0 1px #8ccbff8a,inset 0 1px 0 #fff5;
+}
+:root[data-mode] .entrance .tabs button:not(.selected) {color:var(--text)}
+:root[data-mode] .header-actions .theme-control > span {translate:-4px 0}
+:root[data-mode] .header-actions .theme-control > #theme {translate:-3px 0}
+#rules-popover #rules-heading {translate:0 -4px}
+#friends-popover .friends-legend {translate:0 -4px}
+.intro-road {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 52% 78%,#b585fa55,transparent 38%),
+    radial-gradient(ellipse at 25% 48%,#36d7db45,transparent 42%),
+    radial-gradient(ellipse at 74% 57%,#ef985040,transparent 32%);
+}
+.intro-road::before {
+  content:"";position:absolute;inset:15% 5%;
+  background:
+    radial-gradient(circle at 77% 32%,#ffe8a8 0 2px,#f59c62 3px,transparent 7px),
+    radial-gradient(circle at 27% 23%,#dcfff7 0 2px,#3cdbcf 3px,transparent 7px),
+    radial-gradient(circle at 72% 75%,#ffe5ff 0 2px,#d26def 3px,transparent 6px),
+    radial-gradient(circle at 18% 69%,#d0ecff 0 1px,#73b5ff 2px,transparent 5px);
+  pointer-events:none;
+}
+.intro-road .road-lines {
+  border-color:#a2c8f68a;
+  background:linear-gradient(90deg,#58dfdd28,transparent 38%,#b785ed40);
+  box-shadow:0 0 18px #5bc3ff50,inset 0 0 12px #b38cfa53;
+}
+.intro-road .road-car {
+  z-index:1;
+  border-color:#ffe0b4;
+  background:linear-gradient(90deg,#452343,#ec8656 24%,#ffcb8e 43%,#b94a66 71%,#492550);
+  box-shadow:inset 0 1px 2px #fff9,3px 5px 0 #201e3a,8px 10px 16px #210f4488;
+}
+.intro-road .road-car::before {
+  opacity:1;border-color:#d3fbff8c;
+  background:linear-gradient(145deg,#baf5f6,#427fce 42%,#20295e 75%);
+  box-shadow:inset 1px 1px 2px #fff8;
+}
+.intro-road .road-car::after {
+  content:"";position:absolute;inset:4px 3px auto;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,#fff3b4 0 22%,transparent 24% 76%,#fff3b4 78%);
+}
+.intro-road .scan-ring {
+  border-color:#c4a5fa;
+  box-shadow:0 0 13px #f087bd80,inset 0 0 9px #36d8d991;
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-road .scan-ring,.intro-road .road-lines::after {animation:none}
+}
+@media (forced-colors:active) {
+  :root[data-mode] .entrance .tabs button.selected {
+    forced-color-adjust:none;color:HighlightText;background:Highlight;border-color:HighlightText;box-shadow:none;
+  }
+}
+/* Admin card: keep content away from the rounded edge. */
+:root[data-mode] #admin-dialog .admin-intro {
+  padding-block:10px;
+  padding-inline:clamp(10px,1.2vw,16px);
+}
+#admin-dialog .admin-intro h3 {margin-bottom:8px}
+#admin-dialog .admin-intro #entry-toggle {margin-top:0}
+#admin-dialog .admin-intro .qr-block a {margin-top:2px}
+@media(max-width:760px) {
+  #admin-dialog .admin-intro {row-gap:30px}
+  #admin-dialog .admin-intro .qr-block {padding-inline:5px}
+}
+/* Keep theme text left-aligned with a comfortable inset. */
+:root[data-mode] .header-actions .theme-control > #theme {
+  padding-inline:14px 33px;
+  text-align:start;
+  text-align-last:start;
+}
+#theme option {text-align:start}
+@supports (appearance:base-select) and selector(::picker(select)) {
+  :root[data-mode] .header-actions .theme-control > #theme {
+    appearance:base-select;
+    inline-size:calc(3.3076923em + 49px);
+    display:inline-flex;
+    align-items:center;
+    line-height:1.5;
+    text-overflow:ellipsis;
+  }
+  #theme::picker-icon {display:none}
+  #theme::picker(select) {
+    appearance:base-select;
+    margin-block:5px;
+    padding:4px;
+    min-inline-size:anchor-size(width);
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--panel2);
+    color:var(--text);
+    box-shadow:var(--shadow);
+  }
+  #theme option {
+    display:flex;
+    align-items:center;
+    padding:5px 9px;
+    border-radius:7px;
+  }
+  #theme option::checkmark {order:1;margin-inline-start:auto;font-size:.75em}
+  #theme option:checked {background:color-mix(in srgb,var(--accent) 22%,var(--panel2))}
+}
+/* Equal vertical breathing room in the streaming quality panel and tiles. */
+:root[data-mode] .dashboard .metrics-panel > :is(.metric-grid,#performance-note) {
+  translate:0 calc(clamp(10px,6cqi,17px) / 2);
+}
+:root[data-mode] .dashboard .metrics-panel .metric-grid > div {align-content:center}
+:root[data-mode] .dashboard .metrics-panel .metric-grid .source-value {padding-block:2px}
+/* Center panel contents without moving borders or dividers. */
+:root[data-mode] .dashboard .status-panel > :is(.level-symbol,h3,#level-description,.progress-track,.duration-row,.confidence-row,.score-note) {
+  translate:0 8.5px;
+}
+:root[data-mode] .dashboard :is(.status-panel,.metrics-panel,.camera-panel) > .panel-heading {
+  align-content:center;
+}
+:root[data-mode] .dashboard .camera-panel > .camera-bottom {
+  align-content:center;
+}
+@media(min-width:1180px) and (min-height:760px) {
+  :root[data-mode] .dashboard .status-panel {
+    padding-bottom:0;
+    row-gap:calc(5px / 8);
+  }
+  :root[data-mode] .dashboard .status-panel::after {
+    content:""; flex:0 0 0;
+  }
+  :root[data-mode] .dashboard .status-panel > .level-symbol {margin-top:6px}
+  :root[data-mode] .dashboard .status-panel > .score-note {margin-bottom:6px
+  }
+  :root[data-mode] .dashboard .status-panel > :is(.level-symbol,h3,#level-description,.progress-track,.duration-row,.confidence-row,.score-note) {
+    translate:none;
+  }
+}
+@media(min-width:1180px) and (min-height:700px) {
+  :root[data-mode] .dashboard .status-panel > .panel-heading {
+    padding-block:11.5px;
+  }
+}
+
+/* Keep login and registration fields in a single column on every device. */
+#entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form {
+  grid-template-columns:minmax(0,1fr);
+}
+#entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form>* {
+  grid-column:1;
+}
+#entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form input {
+  font-size:1rem;
+}
+body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden])) {
+  display:flex;
+  flex-direction:column;
+}
+#entrance:is([data-auth-view=login],[data-auth-view=register]) {min-height:0}
+body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden]))>main {
+  flex:1;
+  display:grid;
+  align-items:center;
+}
+#entrance:is([data-auth-view=login],[data-auth-view=register]) {
+  width:100%;
+  gap:clamp(18px,5vw,70px);
+}
+#entrance:is([data-auth-view=login],[data-auth-view=register]) .intro {
+  min-width:0;
+  align-self:center;
+  padding-top:0;
+}
+@media (max-width:760px) {
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) {
+    gap:10px;
+    max-width:560px;
+    padding-block:6px;
+  }
+  #entrance[data-auth-view=login] .intro h1 {
+    display:block;
+    font-size:clamp(1.35rem,4vw,2rem);
+    margin:0;
+  }
+  #entrance[data-auth-view=login] .intro h1 br {display:none}
+  #entrance[data-auth-view=login] .intro .eyebrow {margin:0 0 3px}
+  #entrance[data-auth-view=register] .intro {display:none}
+}
+@media (max-height:850px) {
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card {
+    padding-block:12px;
+  }
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card h2 {
+    margin-block:3px 6px;
+  }
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card>.muted {margin-bottom:6px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .tabs {margin-block:5px 7px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form {row-gap:6px}
+}
+@media (max-height:800px) {
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form>div {
+    display:grid;
+    grid-template-columns:minmax(6.1rem,1fr) minmax(0,2fr);
+    column-gap:8px;
+    align-items:center;
+  }
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form>div>label {margin-block:0}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form>div>small {grid-column:2;margin-top:0}
+}
+@media (max-height:560px) {
+  body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden])) .site-footer {display:none}
+  body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden]))>main {padding-block:2px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) {padding-block:3px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card {padding-block:7px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) :is(.intro,.auth-card>.section-label,.entry-footer) {display:none}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) {grid-template-columns:minmax(0,660px);justify-content:center}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form {row-gap:3px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) :is(#auth-form input,#auth-submit,.tabs button) {
+    min-height:32px;
+    padding-block:3px;
+  }
+  #entrance[data-auth-view=register] #confirm-field {
+    grid-template-areas:"label input" "hint input";
+    grid-template-rows:auto auto;
+  }
+  #entrance[data-auth-view=register] #confirm-field>label {grid-area:label;align-self:end}
+  #entrance[data-auth-view=register] #confirm-password {grid-area:input}
+  #entrance[data-auth-view=register] #confirm-field>small {grid-area:hint;align-self:start;font-size:.6875rem}
+}
+
+@media (max-height:400px) and (min-width:550px) {
+  body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden]))>.site-header {padding-block:3px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:2px 12px;
+  }
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card h2 {margin:0}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card>#entry-description {display:none}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-area {display:contents}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .tabs {margin:0 0 4px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) :is(#auth-form,#entry-error,#setup-notice,#reset-toggle) {grid-column:1/-1}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-submit {margin-top:0}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #entry-error {margin-block:2px 0}
+}
+
+@media (max-height:560px) {
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #entry-error:not(:empty) {margin-top:5px}
+}
+@media (max-height:400px) and (min-width:550px) {
+  body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden]))>.site-header {padding-block:2px}
+  body:has(#entrance:is([data-auth-view=login],[data-auth-view=register]):not([hidden]))>.site-header .brand small {display:none}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) .auth-card {padding-block:4px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #auth-form {row-gap:1px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) :is(#auth-form input,#auth-submit,.tabs button) {min-height:30px;padding-block:1px}
+  #entrance:is([data-auth-view=login],[data-auth-view=register]) #entry-error:not(:empty) {margin-top:0;min-height:18px;line-height:1.25}
+}
+
+/* Match workstation heading bands to the current-status panel. */
+@media (min-width:1180px) and (min-height:700px) {
+  :root[data-mode] .dashboard {
+    --status-heading-height:calc(1.4rem + 23px);
+    --previous-band-extra:7px;
+    --camera-control-extra:calc(max(1.4rem, 1.275rem + 12px) - 1.4rem);
+  }
+  :root[data-mode] .dashboard :is(.metrics-panel,.camera-panel)>.panel-heading {
+    block-size:var(--status-heading-height);
+    flex:none;
+    padding-block:0;
+    align-items:center;
+  }
+  :root[data-mode] .dashboard .camera-panel>.panel-heading {
+    margin-block-end:calc(var(--previous-band-extra) + var(--camera-control-extra));
+  }
+  :root[data-mode] .dashboard .metrics-panel {
+    padding-block-end:var(--previous-band-extra);
+  }
+  :root[data-mode] .dashboard .metrics-panel>:is(.metric-grid,#performance-note) {
+    translate:0 calc((clamp(10px,6cqi,17px) + var(--previous-band-extra)) / 2);
+  }
+  :root[data-mode] .dashboard .feature-details[open] {
+    display:flex;
+    flex-direction:column;
+  }
+  :root[data-mode] .dashboard .feature-details>summary {
+    box-sizing:border-box;
+    block-size:var(--status-heading-height);
+    flex:none;
+    padding-block:0;
+    align-content:center;
+    font-size:1rem;
+    line-height:1.4;
+    white-space:nowrap;
+    border-bottom:0;
+  }
+  :root[data-mode] .dashboard .feature-details>summary>span {
+    display:inline;
+    margin:0 0 0 4px;
+    font-size:.66rem;
+    line-height:inherit;
+  }
+  :root[data-mode] .dashboard .feature-details[open]::details-content {
+    display:flex;
+    flex:1 0 auto;
+    flex-direction:column;
+  }
+  :root[data-mode] .dashboard .feature-details>.features-grid {
+    flex:1 0 auto;
+    justify-content:space-evenly;
+  }
+}
+@media (min-width:1180px) and (min-height:700px) and (max-height:800px) {
+  :root[data-mode] .dashboard {--previous-band-extra:1px}
+  :root[data-mode] .dashboard .features-grid>article {padding-block:9px}
+}
+
+/* Balance the space above and below each metric and detail group. */
+:root[data-mode] .dashboard .metrics-panel .metric-grid>div {
+  --tile-extra:0px;
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  row-gap:0;
+  min-block-size:calc(clamp(.75rem,4.3cqi,.875rem) * 1.5 + clamp(1rem,7cqi,1.35rem) * 1.5 + 2px + var(--tile-extra));
+}
+:root[data-mode] .dashboard .metrics-panel .metric-grid>div:nth-child(n+3) {--tile-extra:4px}
+:root[data-mode] .dashboard .metrics-panel .metric-grid>div>:is(span,strong) {line-height:1.15}
+:root[data-mode] .dashboard .metrics-panel .metric-grid .source-value {
+  padding-block:0;
+  line-height:1.15;
+}
+@media (min-width:1180px) and (min-height:700px) {
+  :root[data-mode] .dashboard .feature-details>.features-grid {
+    justify-content:flex-start;
+  }
+  :root[data-mode] .dashboard .feature-details .features-grid>article {
+    flex:1 0 auto;
+    align-content:center;
+  }
+}
+
+/* Keep mobile camera title controls apart inside the existing panel. */
+@media (max-width:620px) {
+  :root[data-mode] .dashboard .camera-panel>.panel-heading {column-gap:7px}
+  :root[data-mode] .dashboard .camera-heading-controls {
+    flex:none;
+    column-gap:7px;
+  }
+  :root[data-mode] .dashboard .camera-heading-controls h2 {
+    font-size:clamp(.8125rem,3.55vw,1rem);
+    line-height:1.4;
+  }
+  :root[data-mode] .dashboard .camera-heading-controls>#landmark-toggle {
+    padding-inline:clamp(4px,1.35vw,8px);
+  }
+  :root[data-mode] .dashboard .camera-panel>.panel-heading>#connection {
+    flex:0 1 auto;
+    min-inline-size:0;
+    padding-inline:clamp(4px,1.2vw,8px);
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+    line-height:1.12;
+    font-size:clamp(.6875rem,3vw,.8125rem);
+  }
+}
+@media (max-width:345px) {
+  :root[data-mode] .dashboard .camera-panel>.panel-heading>#connection {padding-block:.75px}
+}
+
+/* v1.0.4: shared footer disclosures; the panel stays out of document flow. */
+:root .site-footer {align-items:center;gap:8px 12px}
+.site-footer .site-footer-slogan {margin-inline-start:auto}
+.footer-disclosures {
+  position:relative;display:flex;align-items:center;flex:none;gap:10px;
+  margin-inline-start:auto;color:var(--text);
+}
+.site-footer .site-footer-slogan + .footer-disclosures {margin-inline-start:0}
+.footer-disclosures:has(details[open]) {z-index:110}
+.copyright-disclosure > summary {display:flex;align-items:center;list-style:none;gap:6px;cursor:pointer;white-space:nowrap;border-radius:1em;padding-inline:8px;box-shadow:inset 0 0 0 1px var(--line);font-weight:650}
+.copyright-disclosure > summary::-webkit-details-marker {display:none}
+.copyright-disclosure > summary::after {content:"";width:.38em;height:.38em;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateY(1px) rotate(-45deg)}
+.copyright-disclosure[open] > summary::after {transform:translateY(-1px) rotate(135deg)}
+.copyright-disclosure > summary:hover,.copyright-disclosure[open] > summary {background:var(--panel2)}
+.copyright-panel {
+  position:absolute;inset-inline-end:0;inset-block-end:calc(100% + 8px);z-index:12;
+  inline-size:min(30rem,calc(100vw - 2.5rem));
+  max-inline-size:calc(100vw - max(20px,env(safe-area-inset-left)) - max(20px,env(safe-area-inset-right)));
+  max-block-size:var(--legal-available,calc(100vh - 4.5rem));
+  max-block-size:var(--legal-available,calc(100dvh - 4.5rem));
+  overflow:auto;overscroll-behavior:contain;
+  color:var(--text);background:var(--panel2);background:color-mix(in srgb,var(--panel2) 95%,var(--bg));border:1px solid var(--line);
+  border-radius:17px;padding:16px;box-shadow:0 10px 32px #0005;font-size:.875rem;line-height:1.5;
+}
+.copyright-panel h2 {margin:0 0 10px;font-size:1rem}
+.copyright-panel dl {margin:0}
+.copyright-panel dt {font-weight:700}
+.copyright-panel dd {margin:2px 0 10px;overflow-wrap:anywhere}
+.copyright-panel dd:last-child {margin-bottom:0}
+.copyright-panel:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px) {
+  :root .site-footer {flex-wrap:wrap}
+  .site-footer .site-footer-slogan {display:none}
+  .site-footer .site-footer-slogan + .footer-disclosures {margin-inline-start:auto}
+  .copyright-panel {padding:12px 14px}
+  .copyright-panel h2 {margin-block-end:8px}
+  .copyright-panel dd {margin-block-end:8px}
+}
+/* Auth forms keep their existing compact geometry. */
+:root body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .site-footer {
+  display:block;position:absolute;inline-size:0;block-size:0;margin:0;padding:0;border:0;
+}
+body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .site-footer > .site-footer-slogan {display:none}
+body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .site-footer > .site-footer-brand {
+  display:flex;align-items:center;position:fixed;
+  inset-inline-start:max(28px,env(safe-area-inset-left));
+  inset-block-end:max(8px,env(safe-area-inset-bottom));
+  min-block-size:24px;z-index:11;
+}
+@media (max-width:760px) {
+  body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .site-footer > .site-footer-brand {
+    inset-inline-start:max(18px,env(safe-area-inset-left));
+  }
+}
+@media (max-width:320px) {
+  :root .site-footer {column-gap:6px}
+  .site-footer-brand,.copyright-disclosure > summary {font-size:.6875rem}
+}
+.copyright-panel h3 {margin:0 0 5px;font-size:.9rem;color:var(--accent)}
+.copyright-panel dl + h3 {margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid var(--line)}
+
+body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .footer-disclosures {
+  position:fixed;inset-inline-end:max(12px,env(safe-area-inset-right));
+  inset-block-end:max(8px,env(safe-area-inset-bottom));z-index:12;
+}
+body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .footer-disclosures:has(details[open]) {z-index:110}
+body:not(.signed-in):has(#entrance[data-auth-view]:not([hidden])) .copyright-disclosure > summary {
+  min-block-size:24px;background:var(--panel2);
+}
+
+/* Short registration views must keep the footer clear of form controls. */
+@media (max-width:360px), (max-height:380px) {
+  :root body:not(.signed-in):has(#entrance[data-auth-view=register]:not([hidden])) {display:flex;flex-direction:column}
+  :root body:not(.signed-in):has(#entrance[data-auth-view=register]:not([hidden])) .site-footer {
+    display:flex;position:relative;inline-size:100%;block-size:auto;
+    margin:auto auto 0;padding:4px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  }
+  :root body:not(.signed-in):has(#entrance[data-auth-view=register]:not([hidden])) .site-footer > .site-footer-brand,
+  :root body:not(.signed-in):has(#entrance[data-auth-view=register]:not([hidden])) .footer-disclosures {
+    position:relative;inset:auto;
+  }
+}
+
+
+/* Landmark overlay status: yellow when hidden, green when visible. */
+#landmark-toggle[aria-pressed="false"] {
+  color:#ffe699;
+  border-color:#d8ab3e;
+  background:#48330d;
+}
+#landmark-toggle[aria-pressed="true"] {
+  color:#c1fbd3;
+  border-color:#4fbd77;
+  background:#103b27;
+}
+:root[data-mode="light"] #landmark-toggle[aria-pressed="false"] {
+  color:#593600;
+  border-color:#a6720d;
+  background:#fff0bd;
+}
+:root[data-mode="light"] #landmark-toggle[aria-pressed="true"] {
+  color:#094526;
+  border-color:#257949;
+  background:#d6f6df;
+}
+
+/* v1.0.4: leave space between personal-settings password fields and their actions. */
+#settings-panel :is(#password-form,#recovery-issue)>input+button[type="submit"]{margin-block-start:12px}
